@@ -22,6 +22,15 @@ import FullScreenSettingsView from './FullScreenSettingsView';
 import NextStepSettingsView from './NextStepSettingsView';
 import SectionSettingsView from './SectionSettingsView';
 
+// Older saved settings have no `beginExperimentText`; treat an empty value the
+// same as a missing one so clearing the field doesn't count as a change.
+const normalizeFullScreen = (
+  settings: FullScreenSettings,
+): FullScreenSettings => {
+  const { beginExperimentText, ...rest } = settings;
+  return beginExperimentText ? { ...rest, beginExperimentText } : rest;
+};
+
 const SettingsView: FC = () => {
   const { t } = useTranslation('translations', {
     keyPrefix: 'SETTINGS',
@@ -65,33 +74,39 @@ const SettingsView: FC = () => {
     [sections.sections],
   );
 
-  const saveAllSettings = (): void => {
-    saveSettings('sectionSettings', sections);
-    saveSettings('nextStepSettings', nextStepSettings);
-    saveSettings('fullScreenSettings', fullScreenSettings);
-    saveSettings('exclusionSettings', exclusionSettings);
-  };
-
-  const disableSave = useMemo(() => {
-    if (
-      isEqual(sectionSavedState, sections) &&
-      isEqual(fullScreenSavedState, fullScreenSettings) &&
-      isEqual(nextStepSettingsSavedState, nextStepSettings) &&
-      isEqual(exclusionSettingsSavedState, exclusionSettings)
-    ) {
-      return true;
-    }
-    return false;
-  }, [
-    sectionSavedState,
-    sections,
-    fullScreenSavedState,
-    fullScreenSettings,
+  const sectionsChanged = !isEqual(sectionSavedState, sections);
+  const fullScreenChanged = !isEqual(
+    normalizeFullScreen(fullScreenSavedState),
+    normalizeFullScreen(fullScreenSettings),
+  );
+  const nextStepChanged = !isEqual(
     nextStepSettingsSavedState,
     nextStepSettings,
+  );
+  const exclusionChanged = !isEqual(
     exclusionSettingsSavedState,
     exclusionSettings,
-  ]);
+  );
+
+  // Only save what changed: firing all four mutations at once lets each
+  // mutation's refetch overwrite the optimistic values of the others.
+  const saveAllSettings = (): void => {
+    if (sectionsChanged) saveSettings('sectionSettings', sections);
+    if (nextStepChanged) saveSettings('nextStepSettings', nextStepSettings);
+    if (fullScreenChanged) {
+      saveSettings(
+        'fullScreenSettings',
+        normalizeFullScreen(fullScreenSettings),
+      );
+    }
+    if (exclusionChanged) saveSettings('exclusionSettings', exclusionSettings);
+  };
+
+  const disableSave =
+    !sectionsChanged &&
+    !fullScreenChanged &&
+    !nextStepChanged &&
+    !exclusionChanged;
 
   return (
     <Stack spacing={2}>

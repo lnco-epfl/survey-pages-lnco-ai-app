@@ -137,6 +137,8 @@ export type FullScreenSettings = {
   language: 'en' | 'fr';
   fontSize?: 'small' | 'normal' | 'large' | 'extra-large';
   contentWidth?: 'default' | 'wide' | 'full';
+  // Optional: older saved settings don't have it. Empty/missing → translated default.
+  beginExperimentText?: string;
 };
 
 export type NextStepSettings = {

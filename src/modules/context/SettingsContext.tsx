@@ -24,6 +24,7 @@ const defaultSettingsValues: AllSettingsType = {
     language: 'en',
     fontSize: 'normal',
     contentWidth: 'default',
+    beginExperimentText: '',
   },
   nextStepSettings: {
     linkToNextPage: false,
@@ -125,7 +126,7 @@ export const SettingsProvider: FC<Prop> = ({ children }) => {
           }
           return acc;
         },
-        defaultSettingsValues,
+        { ...defaultSettingsValues },
       );
       return {
         ...allSettings,

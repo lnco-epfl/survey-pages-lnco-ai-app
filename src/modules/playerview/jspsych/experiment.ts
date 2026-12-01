@@ -579,12 +579,19 @@ const buildTimelineFromSurvey = (
  *
  * @returns Returns a simple welcome screen that automatically triggers fullscreen when the start button is pressed
  */
-const getFullScreenTrial = (): Trial => ({
-  type: FullscreenPlugin,
-  button_label: i18n.t('SETTINGS.PLAYER.BUTTON_START'),
-  message: `<div style="text-align: center; font-size: 24px;">${i18n.t('SETTINGS.PLAYER.BEGIN_EXPERIMENT')}</div>`,
-  fullscreen_mode: true,
-});
+const getFullScreenTrial = (settings: AppSettings): Trial => {
+  const customText = settings.fullScreenSettings?.beginExperimentText;
+  const message =
+    typeof customText === 'string' && customText.trim() !== ''
+      ? customText
+      : i18n.t('SETTINGS.PLAYER.BEGIN_EXPERIMENT');
+  return {
+    type: FullscreenPlugin,
+    button_label: i18n.t('SETTINGS.PLAYER.BUTTON_START'),
+    message: `<div style="text-align: center; font-size: 24px;">${message}</div>`,
+    fullscreen_mode: true,
+  };
+};
 
 /**
  *
@@ -771,7 +778,7 @@ export async function run({
   const jsPsychTimeline: Timeline = [];
 
   if (input.settings.fullScreenSettings.fullScreen) {
-    jsPsychTimeline.push(getFullScreenTrial());
+    jsPsychTimeline.push(getFullScreenTrial(input.settings));
   }
 
   jsPsychTimeline.push(

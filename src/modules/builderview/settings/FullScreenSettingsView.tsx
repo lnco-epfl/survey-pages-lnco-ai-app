@@ -8,6 +8,7 @@ import {
   MenuItem,
   Select,
   Switch,
+  TextField,
 } from '@mui/material';
 import Stack from '@mui/material/Stack';
 
@@ -25,8 +26,15 @@ const FullScreenSettingsView: FC<FullScreenSettingsViewProps> = ({
   const { t } = useTranslation('translations', {
     keyPrefix: 'SETTINGS.FULL_SCREEN',
   });
-  const { fullScreen, pagePerQuestion, language, fontSize, contentWidth } =
-    fullScreenSettings;
+  const { t: tRoot } = useTranslation('translations');
+  const {
+    fullScreen,
+    pagePerQuestion,
+    language,
+    fontSize,
+    contentWidth,
+    beginExperimentText,
+  } = fullScreenSettings;
   const selectedLanguage = language ?? 'en';
   const selectedFontSize = fontSize ?? 'normal';
   const selectedContentWidth = contentWidth ?? 'default';
@@ -40,6 +48,25 @@ const FullScreenSettingsView: FC<FullScreenSettingsViewProps> = ({
         }
         checked={fullScreen}
       />
+      {fullScreen && (
+        <TextField
+          label={t('BEGIN_EXPERIMENT_TEXT_LABEL')}
+          helperText={t('BEGIN_EXPERIMENT_TEXT_HELPER')}
+          placeholder={tRoot('SETTINGS.PLAYER.BEGIN_EXPERIMENT', {
+            lng: language ?? 'en',
+          })}
+          value={beginExperimentText ?? ''}
+          onChange={(e) =>
+            onChange({
+              ...fullScreenSettings,
+              beginExperimentText: e.target.value,
+            })
+          }
+          multiline
+          minRows={2}
+          fullWidth
+        />
+      )}
       <FormControlLabel
         control={<Switch />}
         label={t('LABEL_PAGE_PER_QUESTION')}

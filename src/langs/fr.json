@@ -18,7 +18,9 @@
         "CONTENT_WIDTH_LABEL": "Largeur de la page",
         "CONTENT_WIDTH_DEFAULT": "Par défaut",
         "CONTENT_WIDTH_WIDE": "Large",
-        "CONTENT_WIDTH_FULL": "Pleine largeur"
+        "CONTENT_WIDTH_FULL": "Pleine largeur",
+        "BEGIN_EXPERIMENT_TEXT_LABEL": "Message de démarrage en plein écran",
+        "BEGIN_EXPERIMENT_TEXT_HELPER": "Affiché au-dessus du bouton Commencer avant le passage en plein écran. Laissez vide pour utiliser le texte par défaut."
       },
       "PLAYER": {
         "BEGIN_EXPERIMENT": "Cliquez sur le bouton ci-dessous pour passer en plein écran et commencer.",

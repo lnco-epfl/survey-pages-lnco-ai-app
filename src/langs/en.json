@@ -33,10 +33,12 @@
         "CONTENT_WIDTH_LABEL": "Page width",
         "CONTENT_WIDTH_DEFAULT": "Default",
         "CONTENT_WIDTH_WIDE": "Wide",
-        "CONTENT_WIDTH_FULL": "Full width"
+        "CONTENT_WIDTH_FULL": "Full width",
+        "BEGIN_EXPERIMENT_TEXT_LABEL": "Full screen start message",
+        "BEGIN_EXPERIMENT_TEXT_HELPER": "Shown above the Start button before entering full screen. Leave empty to use the default text."
       },
       "PLAYER": {
-        "BEGIN_EXPERIMENT": "Begin the Experiment",
+        "BEGIN_EXPERIMENT": "Click the button below to enter full screen and start.",
         "BUTTON_START": "Start",
         "BUTTON_CONTINUE": "Continue",
         "BUTTON_PREVIOUS": "Previous",
