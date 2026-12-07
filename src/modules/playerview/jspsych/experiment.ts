@@ -390,6 +390,7 @@ const buildTimelineFromSurvey = (
             type: 'radiogroup',
             title: element.question,
             choices: element.answers,
+            isRequired: element.mandatory,
             showClearButton: false,
             separateSpecialChoices: false,
             hasOther: element.hasOtherOption ?? false,
