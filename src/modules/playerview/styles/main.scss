@@ -125,10 +125,11 @@ h1 {
 }
 
 /* Explainer shown on pages that contain a mandatory question */
-.mandatory-explainer {
+/* Matches the specificity of the '.sd-html p' rule that applies the font scale */
+.sd-html p.mandatory-explainer {
   margin: 0;
   color: #555;
-  font-size: 0.75em;
+  font-size: calc(1.125rem * var(--player-font-scale, 1));
   text-align: right;
 }
 
