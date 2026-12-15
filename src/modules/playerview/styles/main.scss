@@ -124,6 +124,14 @@ h1 {
   }
 }
 
+/* Explainer shown on pages that contain a mandatory question */
+.mandatory-explainer {
+  margin: 0;
+  color: #555;
+  font-size: 0.75em;
+  text-align: right;
+}
+
 /* Wrapper for outer jsPsych content */
 .jspsych-content-wrapper,
 .jspsych-content-outer-wrapper {

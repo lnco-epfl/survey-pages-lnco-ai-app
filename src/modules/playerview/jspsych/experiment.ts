@@ -480,6 +480,16 @@ const buildTimelineFromSurvey = (
           break;
       }
     });
+    const hasMandatoryQuestion = section.some(
+      (element) => 'mandatory' in element && element.mandatory,
+    );
+    if (hasMandatoryQuestion) {
+      pageQuestions.unshift({
+        type: 'html',
+        name: `mandatory-explainer-${pages.length + 1}`,
+        html: `<p class="mandatory-explainer">${i18n.t('SETTINGS.PLAYER.MANDATORY_EXPLAINER')}</p>`,
+      });
+    }
     pages.push(pageQuestions);
   });
   const pageJson = pages.map((questions, index) => ({

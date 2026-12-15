@@ -44,6 +44,7 @@
         "BUTTON_PREVIOUS": "Previous",
         "BUTTON_SUBMIT": "Submit",
         "BUTTON_ADD_ROW": "Add Row",
+        "MANDATORY_EXPLAINER": "Questions marked with * are mandatory.",
         "FONT_SIZE_LABEL": "Font Size:",
         "BUTTON_FULLSCREEN": "Fullscreen",
         "THANK_YOU_TITLE": "Thank you",
