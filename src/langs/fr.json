@@ -29,6 +29,7 @@
         "BUTTON_PREVIOUS": "Précédent",
         "BUTTON_SUBMIT": "Soumettre",
         "BUTTON_ADD_ROW": "Ajouter une ligne",
+        "MANDATORY_EXPLAINER": "Les questions marquées d'un * sont obligatoires.",
         "FONT_SIZE_LABEL": "Taille de police :",
         "BUTTON_FULLSCREEN": "Plein écran",
         "THANK_YOU_TITLE": "Merci",
